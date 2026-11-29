@@ -10,6 +10,8 @@ class AnalysisResult:
     image: Image.Image
     input_tensor: tf.Tensor
     probabilities: dict[str, float]
+    risk_alerts: dict[str, float]
+    risk_threshold: float
 
     @property
     def predicted_class(self) -> str:
@@ -21,3 +23,7 @@ class AnalysisResult:
     @property
     def best_score(self) -> float:
         return self.probabilities[self.predicted_class]
+
+    @property
+    def has_risk_alerts(self) -> bool:
+        return bool(self.risk_alerts)

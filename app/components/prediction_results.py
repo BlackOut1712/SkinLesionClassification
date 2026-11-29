@@ -13,6 +13,15 @@ CLASS_FULL_NAMES = {
     "vasc": "Vascular lesions"
 }
 
+RISK_MESSAGES = {
+    "mel": "Elevated melanoma score.",
+    "bcc": "Elevated basal cell carcinoma score.",
+    "akiec": (
+        "Elevated actinic keratosis / "
+        "intraepithelial carcinoma score."
+    )
+}
+
 
 def render_prediction_results(
     results: AnalysisResult
@@ -61,3 +70,6 @@ def render_prediction_results(
                 float(row["Score"] / 100),
                 text=f"{row['Class']} — {row['Score']:.1f}%"
             )
+
+            if row['Class'] in results.risk_alerts:
+                st.warning(RISK_MESSAGES[row['Class']])

@@ -2,12 +2,14 @@ import tensorflow as tf
 import numpy as np
 from PIL import Image
 
+from src.config import RISK_THRESHOLD
 from src.gradcam import generate_heatmap
 from src.validation import validate_image
 from src.preprocessing import preprocess_image
 from src.inference import predict
 from src.schemas.analysis_result import AnalysisResult
 from src.visualization import colorize_heatmap, overlay_heatmap
+from src.risk_assessment import assess_risk
 
 
 
@@ -27,10 +29,14 @@ def analyze_image(
         class_names
     )
 
+    risk_alerts = assess_risk(probabilities)
+
     return AnalysisResult(
         image=image,
         input_tensor=image_tensor,
-        probabilities=probabilities
+        probabilities=probabilities,
+        risk_alerts=risk_alerts,
+        risk_threshold=RISK_THRESHOLD
     )
 
 def explain_prediction(

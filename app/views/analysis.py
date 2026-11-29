@@ -7,7 +7,7 @@ from app.components.gradcam_view import render_gradcam_controls, render_gradcam_
 from app.resources import get_class_names, get_model, get_gradcam
 from app.state import get_heatmap, save_heatmap, save_analysis, initialize_state, reset_analysis, get_analysis
 
-from src.services.analysis_service import analyze_image, explain_prediction, prepare_gradcam_visualization, validate_image
+from src.services.analysis_service import analyze_image, explain_prediction, prepare_gradcam_visualization
 from src.schemas.analysis_result import AnalysisResult
 
 def get_or_generate_heatmap(
@@ -51,15 +51,20 @@ def render_analysis_page() -> None:
 
         reset_analysis()
 
-        with st.spinner("Analysing image..."):
+        try:
+            with st.spinner("Analysing image..."):
 
-            result = analyze_image(
-                image_bytes=image_bytes,
-                model=get_model(),
-                class_names=class_names
-            )
+                result = analyze_image(
+                    image_bytes=image_bytes,
+                    model=get_model(),
+                    class_names=class_names
+                )
 
             save_analysis(result)
+
+        except ValueError as error:
+            st.error(str(error))
+            return
 
         st.session_state.gradcam_target_class = (
             result.predicted_class
@@ -72,7 +77,7 @@ def render_analysis_page() -> None:
         st.image(result.image)
 
         render_prediction_results(
-            result.probabilities
+            result
         )
 
         render_gradcam_section(

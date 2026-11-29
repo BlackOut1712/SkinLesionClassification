@@ -15,10 +15,8 @@ from src.config import (
 def load_model(model_path: Path=MODEL_PATH) -> tf.keras.Model:
     return tf.keras.models.load_model(model_path, compile=False)
 
-def load_gradcam(model_path: Path=MODEL_PATH):
-    model = load_model(model_path)
+def load_gradcam(model: tf.keras.Model):
     gradcam = build_gradcam(model)
-
     return gradcam
 
 def load_class_names(class_names_path: Path=CLASS_NAMES_PATH) -> list[str]:

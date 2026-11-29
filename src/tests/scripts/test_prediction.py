@@ -29,10 +29,13 @@ def main():
         class_names
     )
 
-    prediction_idx = int(np.argmax(result))
+    predicted_class = max(
+        result,
+        key=result.get
+    )
 
-    print(f"Predicted class: {class_names[prediction_idx]}")
-    print(f"Softmax score: {result[class_names[prediction_idx]]:.2%}")
+    print(f"Predicted class: {predicted_class}")
+    print(f"Softmax score: {result[predicted_class]:.2%}")
 
     print("\nClass probabilities:")
 

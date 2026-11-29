@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
 
+from src.schemas.analysis_result import AnalysisResult
 
 CLASS_FULL_NAMES = {
     "akiec": "Actinic keratoses and intraepithelial carcinoma",
@@ -14,15 +15,11 @@ CLASS_FULL_NAMES = {
 
 
 def render_prediction_results(
-    probabilities: dict[str, float]
+    results: AnalysisResult
 ) -> None:
 
-    predicted_class = max(
-        probabilities,
-        key=probabilities.get
-    )
-
-    best_score = probabilities[predicted_class]
+    predicted_class=results.predicted_class
+    best_score = results.best_score
 
     with st.container(border=True):
 
@@ -47,7 +44,7 @@ def render_prediction_results(
         st.divider()
 
         results_df = pd.DataFrame(
-            probabilities.items(),
+            results.probabilities.items(),
             columns=["Class", "Score"]
         )
 

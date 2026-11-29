@@ -7,6 +7,21 @@ from src.config import (
     IMAGE_SIZE
 )
 
+def crop_image(
+    image: Image.Image,
+    roi: tuple[int, int, int, int]
+) -> Image.Image:
+
+    left, top, right, bottom = roi
+
+    if not (
+        0 <= left < right <= image.width
+        and 0 <= top < bottom <= image.height
+    ):
+        raise ValueError("Invalid ROI coordinates.")
+
+    return image.crop(roi)
+
 def preprocess_image(image: Image.Image) -> tf.Tensor:
     image = image.convert("RGB")
 

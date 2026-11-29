@@ -5,7 +5,7 @@ from PIL import Image
 from src.config import RISK_THRESHOLD
 from src.gradcam import generate_heatmap
 from src.validation import validate_image
-from src.preprocessing import preprocess_image
+from src.preprocessing import preprocess_image, crop_image
 from src.inference import predict
 from src.schemas.analysis_result import AnalysisResult
 from src.visualization import colorize_heatmap, overlay_heatmap
@@ -16,10 +16,13 @@ from src.risk_assessment import assess_risk
 def analyze_image(
     image_bytes: bytes,
     model: tf.keras.Model,
-    class_names: list[str]
+    class_names: list[str],
+    roi: tuple[int, int, int, int] | None = None
 ) -> AnalysisResult:
 
-    image = validate_image(image_bytes)
+    original_image = validate_image(image_bytes)
+
+    image = crop_image(original_image, roi) if roi is not None else original_image
 
     image_tensor = preprocess_image(image)
 
@@ -32,9 +35,11 @@ def analyze_image(
     risk_alerts = assess_risk(probabilities)
 
     return AnalysisResult(
+        original_image=original_image,
         image=image,
         input_tensor=image_tensor,
         probabilities=probabilities,
+        roi=roi,
         risk_alerts=risk_alerts,
         risk_threshold=RISK_THRESHOLD
     )
@@ -74,3 +79,6 @@ def prepare_gradcam_visualization(
     )
 
     return colored_heatmap, overlay
+
+def prepare_image(image_bytes: bytes) -> Image.Image:
+    return validate_image(image_bytes)

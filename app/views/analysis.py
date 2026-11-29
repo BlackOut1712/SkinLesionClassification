@@ -4,10 +4,11 @@ import numpy as np
 from app.components.image_uploader import render_image_upload
 from app.components.prediction_results import render_prediction_results
 from app.components.gradcam_view import render_gradcam_controls, render_gradcam_results
+from app.components.image_cropper import render_image_cropper
 from app.resources import get_class_names, get_model, get_gradcam
 from app.state import get_heatmap, save_heatmap, save_analysis, initialize_state, reset_analysis, get_analysis
 
-from src.services.analysis_service import analyze_image, explain_prediction, prepare_gradcam_visualization
+from src.services.analysis_service import analyze_image, explain_prediction, prepare_gradcam_visualization, prepare_image
 from src.schemas.analysis_result import AnalysisResult
 
 def get_or_generate_heatmap(
@@ -44,6 +45,12 @@ def render_analysis_page() -> None:
 
     class_names = get_class_names()
 
+    roi = None
+
+    if st.checkbox("Enable image cropping"):
+        image=prepare_image(image_bytes=image_bytes)
+        roi = render_image_cropper(image)
+    
     if st.button(
         "Analyse image",
         disabled=image_bytes is None
@@ -57,7 +64,8 @@ def render_analysis_page() -> None:
                 result = analyze_image(
                     image_bytes=image_bytes,
                     model=get_model(),
-                    class_names=class_names
+                    class_names=class_names,
+                    roi = roi
                 )
 
             save_analysis(result)

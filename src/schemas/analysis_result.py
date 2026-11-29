@@ -7,9 +7,11 @@ from PIL import Image
 @dataclass
 class AnalysisResult:
 
+    original_image: Image.Image
     image: Image.Image
     input_tensor: tf.Tensor
     probabilities: dict[str, float]
+    roi: tuple[int,int,int,int] | None
     risk_alerts: dict[str, float]
     risk_threshold: float
 

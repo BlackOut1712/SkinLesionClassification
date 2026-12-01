@@ -34,14 +34,14 @@ def class_distribution(
     plt.tight_layout()
     plt.show()
 
-def build_confusion_matrix(model, dataset, class_names):
+def build_confusion_matrix(model, dataset, class_names, normalize='true'):
     y_pred = model.predict(dataset)
     y_pred = np.argmax(y_pred, axis=1)
     y_true = np.concatenate([y.numpy() for x, y in dataset])
     y_true = np.argmax(y_true, axis=1)
     
     
-    cmatrix = confusion_matrix(y_true, y_pred, normalize='true')
+    cmatrix = confusion_matrix(y_true, y_pred, normalize=normalize)
     
     display = ConfusionMatrixDisplay(
         confusion_matrix=cmatrix,
@@ -111,9 +111,6 @@ def test_aug(augmentation=None, sample_batch=None, class_names=None):
     plt.tight_layout()
     plt.show()
 
-import tensorflow as tf
-from tensorflow.keras import layers
-
 
 def build_ft3_model(
     baseline_path,
@@ -145,7 +142,7 @@ def build_ft3_model(
         layer.trainable = (
             is_selected
             and not isinstance(
-                layer, layers.BatchNormalization
+                layer, tf.layers.BatchNormalization
             )
         )
 

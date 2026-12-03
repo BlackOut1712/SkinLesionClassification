@@ -5,7 +5,7 @@ from pathlib import Path
 #PATHS
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 MODELS_DIR = PROJECT_ROOT / "models"
-MODEL_PATH = MODELS_DIR / "chosen.keras"
+MODEL_PATH = MODELS_DIR / "model_CW10.keras"
 CLASS_NAMES_PATH = MODELS_DIR / "class_names.json"
 
 #MODEL CONFIGURATION

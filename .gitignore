@@ -75,6 +75,7 @@ outputs/
 results/
 artifacts/
 /models/*/
+!/models/model_CW10.keras
 *.log
 *.tmp
 

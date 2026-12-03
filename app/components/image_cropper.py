@@ -3,14 +3,17 @@ from streamlit_cropper import st_cropper
 
 
 def render_image_cropper(
-    image: Image.Image
+    image: Image.Image,
+    key: str
 ) -> tuple[int, int, int, int]:
 
     box = st_cropper(
         image,
-        aspect_ratio=(1, 1),
+        aspect_ratio=None,
         realtime_update=True,
-        return_type="box"
+        return_type="box",
+        box_color="#d75c00",
+        key=key,
     )
 
     return (

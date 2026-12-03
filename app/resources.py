@@ -9,9 +9,7 @@ def get_class_names():
 @st.cache_resource
 def get_model():
    model = load_model()
-
    validate_model(model, get_class_names())
-
    return model
 
 

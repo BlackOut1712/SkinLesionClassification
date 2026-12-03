@@ -13,15 +13,21 @@ from src.config import (
 )
 
 def load_model(model_path: Path=MODEL_PATH) -> tf.keras.Model:
-    return tf.keras.models.load_model(model_path, compile=False)
+    try:
+        return tf.keras.models.load_model(model_path, compile=False)
+    except (FileNotFoundError, ValueError) as error:
+        raise ValueError("[Model loading failed!] Model cannot be loaded.") from error
 
 def load_gradcam(model: tf.keras.Model):
     gradcam = build_gradcam(model)
     return gradcam
 
 def load_class_names(class_names_path: Path=CLASS_NAMES_PATH) -> list[str]:
-    with open(class_names_path, encoding='utf-8') as file:
-        return json.load(file)
+    try:
+        with open(class_names_path, encoding='utf-8') as file:
+            return json.load(file)
+    except FileNotFoundError as error:
+        raise ValueError("[Class names loading failed!] Class names cannot be loaded.") from error 
 
 def validate_model(model: tf.keras.Model,
                    class_names: list[str]) -> None:

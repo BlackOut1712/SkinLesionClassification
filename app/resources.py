@@ -6,7 +6,7 @@ from src.model_loader import load_model, load_class_names, load_gradcam, validat
 def get_class_names():
     return load_class_names()
 
-@st.cache_resource
+@st.cache_resource(show_spinner=False)
 def get_model():
    model = load_model()
    validate_model(model, get_class_names())

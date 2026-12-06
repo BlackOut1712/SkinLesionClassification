@@ -56,6 +56,21 @@ w pliku `requirements.txt`.
 
 ## Instalacja
 
+Aplikacja została opracowana i przetestowana z wykorzystaniem
+interpretera Python w wersji 3.11.15.
+
+Przed przystąpieniem do instalacji należy sprawdzić wersję interpretera:
+
+```bash
+python --version
+```
+
+Oczekiwany wynik:
+
+```text
+Python 3.11.15
+```
+
 ### 1. Pobranie projektu
 
     git clone https://github.com/BlackOut1712/SkinLesionClassification

@@ -1,3 +1,9 @@
+"""
+Moduł odpowiadający za zarządzanie stanem sesji użytkownika. 
+"""
+
+
+
 import streamlit as st
 import numpy as np
 from PIL import Image

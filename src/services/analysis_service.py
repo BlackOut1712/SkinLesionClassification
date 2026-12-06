@@ -19,6 +19,10 @@ def analyze_image(
     class_names: list[str],
     roi: tuple[int, int, int, int] | None = None
 ) -> AnalysisResult:
+    """
+    Przeprowadza cały proces analizy obrazu, od walidacji, przez preprocessing, po predykcję i ocenę ryzyka.
+    Zwraca wyniki zagregowane w obiekcie AnalysisResult.
+    """
 
     original_image = validate_image(image_bytes)
 
@@ -50,6 +54,9 @@ def explain_prediction(
     target_class: str,
     class_names: list[str]
 ) -> np.ndarray:
+    """
+    Wywołuje generację mapy istotności dla analizowanego obrazu i klasy.
+    """
 
     class_idx = class_names.index(target_class)
 
@@ -65,6 +72,11 @@ def prepare_gradcam_visualization(
     alpha: float,
     colormap: int
 ) -> tuple[np.ndarray, np.ndarray]:
+    """
+    Przygotowuje wizualizację mapy istotności.
+    Koloruję mapę i nakłada ją na obraz.
+    Zwraca oba wygenerowane obrazy.
+    """
 
     colored_heatmap = colorize_heatmap(
         heatmap=heatmap,
@@ -81,4 +93,8 @@ def prepare_gradcam_visualization(
     return colored_heatmap, overlay
 
 def prepare_image(image_bytes: bytes) -> Image.Image:
+    """
+    Wywołuje walidację zdjęcia. Zapewnia dostęp 
+    do walidacji z warstwy logiki biznesowej.
+    """
     return validate_image(image_bytes)

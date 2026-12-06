@@ -5,6 +5,9 @@ from src.schemas.report_data import GradCamReportData, ReportData
 def prepare_report_data(
     result: AnalysisResult, gradcam: GradCamReportData | None
 ) -> ReportData:
+    """
+    Zbiera dane potrzebne do raportu i formatuje je do obiektu ReportData
+    """
     scores = sorted(result.probabilities.items(), key=lambda item: item[1], reverse=True)
     return ReportData(
         predicted_class=result.predicted_class,

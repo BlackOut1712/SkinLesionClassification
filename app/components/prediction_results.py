@@ -7,6 +7,7 @@ from app.labels import CLASS_FULL_NAMES, RISK_MESSAGES
 
 
 def render_prediction_results(result: AnalysisResult | None) -> None:
+    "Przygotowuje i wyświetla panel z wynikami klasyfikacji"
     st.html(
         '<header class="panel-heading"><h2>Classification results</h2>'
         '<p>Model prediction for the uploaded image</p></header>'

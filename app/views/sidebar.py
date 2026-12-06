@@ -7,6 +7,9 @@ from app.labels import CLASS_FULL_NAMES, DISCLAIMER
 
 @st.dialog("Lesion atlas", width="medium")
 def show_lesion_atlas() -> None:
+    """
+    Wyświetla okienko pop-up z obsługiwanymi przez model klasami 
+    """
     st.caption("Classes used by the HAM10000 model.")
     for code, name in CLASS_FULL_NAMES.items():
         st.markdown(f"`{code}` · {name}")
@@ -14,6 +17,9 @@ def show_lesion_atlas() -> None:
 
 @st.dialog("How to use?", width="medium")
 def show_instructions() -> None:
+    """
+    Wyświetla okienko pop-up z instrukcją użytkowania aplikacji
+    """
     st.markdown(
         "1. Upload a dermoscopic image in JPEG or PNG format.\n"
         "2. Use **Crop image** to select a square region if needed.\n"
@@ -25,6 +31,9 @@ def show_instructions() -> None:
 
 
 def render_sidebar() -> None:
+    """
+    Wyświetla panel boczny strony i obsługuje interakcje użytkownika z nim
+    """
     with st.sidebar:
         icon_path = Path(__file__).resolve().parents[1] / "assets" / "icons" / "magnifying_glass.svg"
         icon_data = b64encode(icon_path.read_bytes()).decode("ascii")

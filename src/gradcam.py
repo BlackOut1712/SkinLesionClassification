@@ -5,7 +5,10 @@ from tf_keras_vis.utils.scores import CategoricalScore
 from tf_keras_vis.utils.model_modifiers import ReplaceToLinear
 
 def build_gradcam(model: tf.keras.Model) -> Gradcam:
-
+    """
+    Spłaszcza zagnieżdżoną strukturę opracowanego modelu
+    oraz zwraca generator Grad-CAM.
+    """
     flat_model = flatten_model(model)
 
     return Gradcam(
@@ -20,6 +23,10 @@ def generate_heatmap(
     input_tensor,
     class_idx: int
 ) -> np.ndarray:
+    """
+    Generuje mapę istotności wybranego obrazu dla wybranej klasy
+    z użyciem generatora Grad-CAM przyjmowanego jako parametr.
+    """
 
     cam = gradcam(
         CategoricalScore(class_idx),
@@ -33,6 +40,9 @@ def generate_heatmap(
 
 
 def flatten_model(model: tf.keras.Model) -> tf.keras.Model:
+    """
+    Spłaszcza zagnieżdzoną strukturę modelu, by móc się dostać do ostatnich warstw ekstratora cech.
+    """
 
     inner_model = model.get_layer("functional")
     backbone = inner_model.get_layer("efficientnetb0")

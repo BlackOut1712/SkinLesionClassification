@@ -5,6 +5,9 @@ from views.analysis import render_analysis_page
 from views.sidebar import render_sidebar
 
 def main():
+    """
+    Punkt startowy aplikacji Streamlit
+    """
     icon_path = Path(__file__).resolve().parent / "assets" / "icons" / "magnifying_glass.svg"
 
     st.set_page_config(

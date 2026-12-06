@@ -8,7 +8,10 @@ def colorize_heatmap(
     target_size: tuple[int, int],
     colormap: int = cv2.COLORMAP_JET
 ) -> np.ndarray:
-
+    """
+    Nakłada na mapę istotności GradCAM paletę kolorów jako parametr.
+    Zwraca pokolorowaną mapę ciepła.
+    """
     resized_heatmap = cv2.resize(
         heatmap,
         target_size,
@@ -34,6 +37,12 @@ def overlay_heatmap(
     colored_heatmap: np.ndarray,
     alpha: float = 0.2
 ) -> np.ndarray:
+    """
+    Przeskalowuje pokolorowaną mapę ciepła do pierwotnych rozmiarów obrazu,
+    a następnie nakłada ją na obraz z intensywnością podaną w parametrze alpha
+
+    Zwraca obraz z nałożoną mapą ciepła.
+    """
 
     if not 0 <= alpha <= 1:
         raise ValueError("Alpha must be between 0 and 1.")

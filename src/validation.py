@@ -9,6 +9,9 @@ from src.config import (
 )
 
 def validate_image(image_bytes: bytes) -> Image.Image:
+    """
+    Odpowiada za walidację obrazu wejściowego
+    """
     if not image_bytes:
         raise ValueError("The uploaded file is empty.")
 

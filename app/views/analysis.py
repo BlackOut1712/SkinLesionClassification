@@ -23,6 +23,9 @@ def get_or_generate_heatmap(
     target_class: str,
     class_names: list[str]
 ) -> np.ndarray:
+    """
+    Pobiera z sesji mapę ciepła, a jeśli jej tam nie ma to ją generuje i zapisuje
+    """
     heatmap = get_heatmap(target_class)
     if heatmap is None:
         with st.spinner("Generating Grad-CAM..."):
@@ -36,6 +39,10 @@ def get_or_generate_heatmap(
     return heatmap
 
 def preview_upload(image_bytes: bytes) -> PreparedUpload:
+    """
+    Pobiera podgląd zdjęcia z sesji, a jeśli go tam nie ma, to go tworzy i zwraca.
+    Podgląd zdjęcia nie obejmuje przycięcia (crop)
+    """
     preview = get_prepared_upload()
     if preview is None:
         try:
@@ -47,6 +54,9 @@ def preview_upload(image_bytes: bytes) -> PreparedUpload:
     return preview
 
 def render_analysis_page() -> None:
+    """
+    Renderuje główny widok aplikacji i obsługuje interakcje użytkownika.
+    """
     initialize_state()
 
     with st.container(key="top_panels"):
@@ -113,6 +123,9 @@ def render_analysis_page() -> None:
 
 
 def run_analysis(image_bytes: bytes, roi: tuple[int, int, int, int] | None) -> None:
+    """
+    Wywołuje analizę obrazu. Wymazuje dane poprzedniej analizy z sesji i zapisuje nowe.
+    """
     reset_analysis()
     try:
         with st.spinner("Analyzing image…"):
@@ -128,6 +141,10 @@ def run_analysis(image_bytes: bytes, roi: tuple[int, int, int, int] | None) -> N
 def render_gradcam_section(
     result: AnalysisResult | None,
 ) -> GradCamReportData | None:
+    """
+    Renderuje sekcje grad-CAM
+    """
+    
     st.html(
         '<header class="panel-heading"><h2>Model explanation – Grad-CAM</h2>'
         '<p>Visualization of image regions relevant to the model prediction</p></header>'

@@ -25,6 +25,9 @@ GRADCAM_CAPTION = (
 def render_gradcam_controls(
     class_names: list[str],
 ) -> tuple[str, float, int]:
+    """
+    Przygotowuje i wyświetla kontrolki sterowania parametrami wizualizacji GradCAM
+    """
 
     target_class = st.selectbox(
         "Target class",
@@ -58,6 +61,9 @@ def render_gradcam_results(
     overlay: np.ndarray,
     columns: list[DeltaGenerator]
 ) -> None:
+    """
+    Wyświetla wizualizacje Grad-CAM (obraz analizowany, mapa ciepła, mapa nałożona na obraz)
+    """
 
     for column, visual, label in zip(
         columns, (image, heatmap, overlay), ("Analyzed image", "Activation map", "Grad-CAM overlay"), strict=True

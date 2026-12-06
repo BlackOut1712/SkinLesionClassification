@@ -6,6 +6,10 @@ def render_image_cropper(
     image: Image.Image,
     key: str
 ) -> tuple[int, int, int, int]:
+    """
+    Przygotowuje i wyświetla cropper do pobierania obszaru zainteresowania ze zdjęcia
+    """
+
 
     box = st_cropper(
         image,

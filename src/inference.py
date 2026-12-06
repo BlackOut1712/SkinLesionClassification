@@ -6,7 +6,9 @@ def predict(
     image_tensor: tf.Tensor,
     class_names: list[str]
 ) -> dict[str, float]:
-
+    """
+    Przeprowadza proces predykcji modelu i zwraca wyniki predykcji.
+    """
     probabilities = model(
         image_tensor,
         training=False

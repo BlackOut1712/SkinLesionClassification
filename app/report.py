@@ -22,6 +22,9 @@ def figure(image: Image.Image, caption: str) -> str:
 
 
 def render_html_report(report: ReportData) -> str:
+    """
+    Generuje raport w formacie HTML.
+    """
     predicted_class = escape(CLASS_FULL_NAMES.get(report.predicted_class, report.predicted_class))
     score_rows = "".join(
         f"<tr><th scope='row'>{escape(CLASS_FULL_NAMES.get(code, code))} ({escape(code)})</th>"

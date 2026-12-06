@@ -11,6 +11,9 @@ def crop_image(
     image: Image.Image,
     roi: tuple[int, int, int, int]
 ) -> Image.Image:
+    """
+    Przycina obraz według podanego obszaru zainteresowania
+    """
 
     left, top, right, bottom = roi
 

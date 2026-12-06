@@ -33,6 +33,12 @@ obrazów dermatoskopowych HAM10000.
 Ewaluację przeprowadzono na wydzielonym zbiorze testowym
 pochodzącym ze zbioru HAM10000.
 
+### Praca nad modelem
+
+Etapy pracy nad dostrojeniem i adaptacją modelu do zadania klasyfikacji 
+wieloklasowej zmian skórnych znajdują w katalogu /notebooks. Katalog ten
+nie jest wymagany do uruchomienia aplikacji.
+
 ## Technologie
 
 - Python

@@ -12,7 +12,7 @@ def crop_image(
     roi: tuple[int, int, int, int]
 ) -> Image.Image:
     """
-    Przycina obraz według podanego obszaru zainteresowania
+    Przycina obraz według podanego obszaru zainteresowania roi.
     """
 
     left, top, right, bottom = roi
@@ -26,6 +26,9 @@ def crop_image(
     return image.crop(roi)
 
 def preprocess_image(image: Image.Image) -> tf.Tensor:
+    """
+    Przeprowadza wstępne przetwarzanie obrazu, dostosowując go do wejścia modelu
+    """
     image = image.convert("RGB")
 
     image_tensor = tf.convert_to_tensor(

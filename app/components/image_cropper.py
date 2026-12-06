@@ -10,7 +10,6 @@ def render_image_cropper(
     Przygotowuje i wyświetla cropper do pobierania obszaru zainteresowania ze zdjęcia
     """
 
-
     box = st_cropper(
         image,
         aspect_ratio=None,
